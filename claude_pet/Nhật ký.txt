@@ -1,0 +1,32 @@
+=====
+NGÀY 12/11/2026
+=====
+14:50 – 15:12 – Tạo dự án claude_pet: linh vật Claude đi lại trên màn hình (Rust, Win32)
+- Cửa sổ layered trong suốt, luôn nằm trên cùng, click xuyên qua, không hiện trên taskbar, chạy nền (không có console).
+- Ngoài desktop: đi dạo dọc mép trên taskbar, thỉnh thoảng nằm ngủ (Zzz).
+- Khi VSCode đang mở và Claude Code chạy trong đó (có claude.exe là con của Code.exe, hoặc tiêu đề cửa sổ có "Claude"):
+  đi tới mép phải cửa sổ VSCode, trèo lên, đi lại hoặc ngủ trên mép trên vùng khung chat; tắt Claude Code/VSCode thì rơi xuống.
+- Giới hạn: khung chat là webview nên Win32 không thấy vị trí thật, đang giả định panel chiếm 40% bên phải cửa sổ VSCode.
+- Thoát: Ctrl+Alt+Q.
+- Cài Rust (rustup, toolchain stable-x86_64-pc-windows-gnu) vì máy chưa có Rust và không có MSVC Build Tools.
+- Dependency duy nhất: windows-sys 0.59.
+- Đã chạy: cargo test (3/3 pass: sprite hợp lệ, trèo lên khung chat rồi rơi khi đóng, cửa sổ maximize không ra ngoài màn hình),
+  cargo build --release, chạy thử exe 3 giây (process sống bình thường).
+- Chưa kiểm tra bằng mắt: dáng đi, vị trí đứng trên VSCode thật, màn hình scale > 100%, nhiều màn hình.
+
+  Agents làm việc trong phiên:
+  - Phiên chính (Captain): Claude Opus 5.5 trong Claude Code trên VSCode. Tự làm toàn bộ.
+  - Không tạo subagent nào (không dùng Searcher, Tester, Explore, Plan hay general-purpose).
+
+  Skill được dùng:
+  - ponytail (mức full): được bật tự động bởi SessionStart hook, áp dụng suốt phiên (giải pháp nhỏ nhất, ít dependency).
+  - superpowers:using-superpowers: nạp tự động vào ngữ cảnh lúc mở phiên. Không gọi thêm skill brainstorming theo gợi ý của nó
+    vì yêu cầu đã rõ.
+  - Không gọi skill nào qua công cụ Skill (không dùng parallel-tasks, code-review, pyside6-window, ...).
+
+  Công cụ đã dùng: PowerShell (cài Rust, build, test, chạy thử), Write (tạo file).
+
+  Cách chạy:
+  - Build: cargo build --release  (nếu terminal chưa nhận cargo thì mở lại terminal, hoặc dùng %USERPROFILE%\.cargo\bin\cargo.exe)
+  - Chạy: target\release\claude_pet.exe
+  - Tự chạy khi mở máy: tạo shortcut tới exe trong thư mục shell:startup.

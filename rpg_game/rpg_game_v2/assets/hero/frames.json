@@ -1,0 +1,34 @@
+{
+ "knight": {
+  "down": 2,
+  "up": 2,
+  "left": 2,
+  "right": 2,
+  "attack": 3,
+  "skill": 3
+ },
+ "priestess": {
+  "down": 2,
+  "up": 2,
+  "left": 2,
+  "right": 2,
+  "attack": 3,
+  "skill": 3
+ },
+ "archer": {
+  "down": 2,
+  "up": 2,
+  "left": 2,
+  "right": 2,
+  "attack": 3,
+  "skill": 3
+ },
+ "mage": {
+  "down": 2,
+  "up": 2,
+  "left": 2,
+  "right": 2,
+  "attack": 3,
+  "skill": 3
+ }
+}

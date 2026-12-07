@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Chess Dungeon • Expedition V3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="pill">CHESS DUNGEON · EXPEDITION V3.2</span>
+    <h1>♜ Chess Dungeon</h1>
+    <p>Đánh quân · Thu thập Form · Thử thách Boss / Core · Preset bố cục · Xuất đội hình</p>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <div class="boardbox">
+        <div id="board" class="board" aria-label="Bàn cờ 8 nhân 8"></div>
+      </div>
+      <div class="buttons">
+        <button class="btn" id="reset">Chơi lại dungeon</button>
+        <button class="btn" id="undo">Hoàn tác nước đi</button>
+        <button class="btn" id="export">Xuất đội hình (JSON)</button>
+        <button class="btn" id="import">Nhập đội hình (JSON)</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="tiny">Bấm quân Trắng để chọn, rồi bấm ô đích. Nhập thành: chọn Vua và đi hai ô về phía Xe. Khi chưa vào trận, bàn cờ hiển thị bố cục sẽ dùng cho trận tiếp theo.</p>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <div class="hero">
+          <strong id="headline">Khởi hành</strong>
+          <p id="detail" class="muted">Chọn Boss hoặc Core để bắt đầu.</p>
+        </div>
+        <div class="statline"><span>Form đang sở hữu</span><strong id="formCount">0 / 6</strong></div>
+        <div class="statline"><span>Trận thắng</span><strong id="wins">0</strong></div>
+        <div class="statline"><span>Lượt</span><strong id="turn">—</strong></div>
+        <div class="buttons" id="battleActions">
+          <button class="btn gold" id="boss">Đấu Boss</button>
+          <button class="btn" id="core">Đấu Core</button>
+        </div>
+      </div>
+
+      <div class="panel" id="presetPanel">
+        <h3>Bố cục khởi đầu (Preset)</h3>
+        <p class="tiny">Áp dụng cho trận tiếp theo. Mọi bố cục đều được kiểm tra theo luật cờ vua.</p>
+        <select id="presetSelect" class="field" aria-label="Chọn bố cục"></select>
+        <div class="buttons">
+          <button class="btn" id="editPreset">Tạo / sửa bố cục</button>
+          <button class="btn" id="deletePreset">Xóa preset</button>
+          <button class="btn" id="exportPreset">Xuất preset</button>
+          <button class="btn" id="importPreset">Nhập preset</button>
+          <input id="presetFile" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+
+      <div class="panel hidden" id="editorPanel">
+        <h3>Trình chỉnh bố cục</h3>
+        <p class="tiny">Chọn quân ở bảng dưới, rồi bấm ô trên bàn để đặt. Chọn "Xóa" rồi bấm ô để bỏ quân.</p>
+        <label class="tiny" for="presetName">Tên preset</label>
+        <input id="presetName" class="field" maxlength="40" placeholder="Ví dụ: Khai cuộc Sicilian">
+        <div id="palette" class="palette"></div>
+        <p class="tiny">Gắn form: chọn form ở đây rồi bấm quân trên bàn. Form chưa sở hữu sẽ bị bỏ khi bắt đầu trận; quân đặt form nào thì form đó xuất hiện đúng ô đó.</p>
+        <div id="formPalette" class="palette forms"></div>
+        <div class="buttons">
+          <button class="btn" id="editorStandard">Bố cục chuẩn</button>
+          <button class="btn" id="editorClear">Xóa bàn</button>
+          <button class="btn gold" id="editorSave">Lưu &amp; dùng</button>
+          <button class="btn" id="editorCancel">Hủy</button>
+        </div>
+        <div id="editorErrors" class="errors"></div>
+      </div>
+
+      <div class="panel">
+        <h3 id="choiceTitle">Form &amp; phần thưởng</h3>
+        <div class="choices" id="choices"></div>
+        <p class="tiny" id="choiceHint">Thắng Boss: chọn 1 trong 3 form ngẫu nhiên. Thắng Core: chọn 2 trong 3 form ngẫu nhiên.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Thông tin quân cờ</h3>
+        <div id="pieceInfo" class="piece-info muted">Bấm vào quân cờ để xem form và điều kiện kích hoạt.</div>
+      </div>
+
+      <div class="panel">
+        <h3>Form đã mở khóa</h3>
+        <div id="collection" class="tiny">Chưa có form.</div>
+      </div>
+
+      <div class="panel">
+        <h3>Nhật ký trận đấu</h3>
+        <div id="log" class="log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="modal" class="modal">
+    <div class="dialog">
+      <h2 id="modalTitle"></h2>
+      <div id="modalBody"></div>
+      <div class="buttons" id="modalButtons"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
